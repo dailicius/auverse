@@ -1,5 +1,10 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
+import {
+  DEFAULT_IMAGE_MODEL,
+  configuredImageModel,
+  isModelUnavailable,
+} from "@/lib/models";
 import sharp from "sharp";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
@@ -92,32 +97,47 @@ export async function POST(request: Request) {
 High quality, cohesive character design, strong storytelling, beautiful lighting.
 IMPORTANT: absolutely no text, no letters, no captions, no watermark, no logo, no user interface.`;
 
-  const model = process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
+  let activeModel = configuredImageModel();
 
   try {
     const ai = new GoogleGenAI({ apiKey });
 
-    const call = (withConfig: boolean) =>
-      ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: withConfig
-          ? { imageConfig: { aspectRatio } }
-          : undefined,
-      });
-
-    let response;
-    try {
-      response = await call(true);
-    } catch (error) {
-      const message = error instanceof Error ? error.message.toLowerCase() : "";
+    const isImageConfigError = (error: unknown) => {
+      const message = (
+        error instanceof Error ? error.message : String(error)
+      ).toLowerCase();
       // Sebagian model gambar lama tidak mengenal imageConfig.
-      if (message.includes("image") && message.includes("config")) {
-        response = await call(false);
-      } else {
+      return message.includes("image") && message.includes("config");
+    };
+
+    const callWithFallback = async (withConfig: boolean) => {
+      try {
+        return await ai.models.generateContent({
+          model: activeModel,
+          contents: prompt,
+          config: withConfig
+            ? { imageConfig: { aspectRatio } }
+            : undefined,
+        });
+      } catch (error) {
+        if (
+          isModelUnavailable(error) &&
+          activeModel !== DEFAULT_IMAGE_MODEL
+        ) {
+          console.warn(
+            `[image] model "${activeModel}" tidak tersedia, fallback ke "${DEFAULT_IMAGE_MODEL}"`,
+          );
+          activeModel = DEFAULT_IMAGE_MODEL;
+          return callWithFallback(withConfig);
+        }
+        if (withConfig && isImageConfigError(error)) {
+          return callWithFallback(false);
+        }
         throw error;
       }
-    }
+    };
+
+    let response = await callWithFallback(true);
 
     let image = extractImage(response);
 
@@ -125,7 +145,7 @@ IMPORTANT: absolutely no text, no letters, no captions, no watermark, no logo, n
     if (!image) {
       await sleep(400);
       const retry = await ai.models.generateContent({
-        model,
+        model: activeModel,
         contents: prompt,
         config: {
           responseModalities: ["TEXT", "IMAGE"],
@@ -176,7 +196,7 @@ IMPORTANT: absolutely no text, no letters, no captions, no watermark, no logo, n
     }
     if (lower.includes("404") || lower.includes("not found")) {
       return bad(
-        `Model gambar "${model}" tidak tersedia untuk API key ini. Ganti GEMINI_IMAGE_MODEL di environment.`,
+        `Model gambar "${activeModel}" tidak tersedia untuk API key ini. Set GEMINI_IMAGE_MODEL=${DEFAULT_IMAGE_MODEL} di environment, lalu redeploy.`,
         400,
       );
     }

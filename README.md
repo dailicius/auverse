@@ -36,8 +36,8 @@ WhatsApp, timeline Twitter/X, ending, sampul, dan ilustrasi adegan.
 | Framework | Next.js 16 (App Router) + React 19 |
 | Styling | Tailwind CSS v4 |
 | AI | Gemini API via `@google/genai` |
-| Teks | `gemini-2.5-flash` (bisa diganti) |
-| Gambar | `gemini-2.5-flash-image` / Nano Banana |
+| Teks | `gemini-3.5-flash-lite` (bisa diganti) |
+| Gambar | `gemini-3.1-flash-image` / Nano Banana 2 |
 | Penyimpanan | IndexedDB (`idb-keyval`) |
 | Gambar server | `sharp` (kompresi sebelum dikirim) |
 | Deploy | Vercel |
@@ -66,8 +66,8 @@ Panduan lengkap (Vercel, APK, troubleshooting): **[SETUP.md](./SETUP.md)**.
 | Variable | Wajib | Default | Keterangan |
 | --- | --- | --- | --- |
 | `GEMINI_API_KEY` | ✅ | — | API key Gemini |
-| `GEMINI_TEXT_MODEL` | — | `gemini-2.5-flash` | Model untuk cerita |
-| `GEMINI_IMAGE_MODEL` | — | `gemini-2.5-flash-image` | Model untuk gambar |
+| `GEMINI_TEXT_MODEL` | — | `gemini-3.5-flash-lite` | Model untuk cerita |
+| `GEMINI_IMAGE_MODEL` | — | `gemini-3.1-flash-image` | Model untuk gambar |
 | `NEXT_PUBLIC_SITE_URL` | — | otomatis di Vercel | Untuk metadata/OG |
 | `NEXT_PUBLIC_GITHUB_URL` | — | repo ini | Link GitHub di UI |
 

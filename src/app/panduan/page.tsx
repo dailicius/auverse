@@ -124,8 +124,8 @@ export default function PanduanPage() {
 
 # .env.local
 GEMINI_API_KEY=AIza...
-GEMINI_TEXT_MODEL=gemini-2.5-flash
-GEMINI_IMAGE_MODEL=gemini-2.5-flash-image`}</Code>
+GEMINI_TEXT_MODEL=gemini-3.5-flash-lite
+GEMINI_IMAGE_MODEL=gemini-3.1-flash-image`}</Code>
             </Step>
 
             <Step number="3" title="Install & jalankan">
@@ -254,7 +254,7 @@ npm i -D @capacitor/core @capacitor/cli @capacitor/android
 npx cap add android
 
 # 3. Edit capacitor.config.ts → isi server.url dengan domain Vercel-mu
-#    server: { url: "https://auverse.vercel.app" }
+#    server: { url: "https://auverseloh.vercel.app" }
 
 # 4. Sinkronkan & buka Android Studio
 npx cap sync android
@@ -281,17 +281,17 @@ npx cap open android
             <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-4">
               <p className="text-xs font-bold text-cream">Model teks</p>
               <p className="mt-1 text-[11.5px] leading-relaxed text-mist">
-                Default <code className="text-cream">gemini-2.5-flash</code>{" "}
-                (cepat, murah, cukup pintar untuk cerita). Ganti ke{" "}
-                <code className="text-cream">gemini-2.5-pro</code> untuk hasil
-                lebih kaya—lebih lambat dan lebih mahal.
+                Default <code className="text-cream">gemini-3.5-flash-lite</code>{" "}
+                (cepat, murah, cukup pintar untuk cerita). Ganti ke model 3.5
+                yang lebih besar untuk hasil lebih kaya—lebih lambat dan lebih
+                mahal.
               </p>
             </div>
             <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-4">
               <p className="text-xs font-bold text-cream">Model gambar</p>
               <p className="mt-1 text-[11.5px] leading-relaxed text-mist">
-                Default <code className="text-cream">gemini-2.5-flash-image</code>{" "}
-                (Nano Banana). Kalau akunmu punya akses model gambar lain,
+                Default <code className="text-cream">gemini-3.1-flash-image</code>{" "}
+                (Nano Banana 2). Kalau akunmu punya akses model gambar lain,
                 cukup ganti environment variable tanpa menyentuh kode.
               </p>
             </div>
@@ -326,12 +326,16 @@ npx cap open android
                 fix: "Tambahkan env var di .env.local (lokal) atau dashboard Vercel (production), lalu restart server / redeploy.",
               },
               {
+                problem: "“This model ... is no longer available to new users”",
+                fix: "Gemini 2.5 sudah ditutup untuk pengguna baru. Build terbaru otomatis memakai gemini-3.5-flash-lite. Kalau env GEMINI_TEXT_MODEL masih 2.5, ganti atau hapus, lalu redeploy.",
+              },
+              {
                 problem: "Error 429 / quota",
                 fix: "Kuota Gemini habis atau terlalu banyak request. Tunggu 1–2 menit, ganti model, atau aktifkan billing di Google AI Studio.",
               },
               {
                 problem: "Model gambar 404",
-                fix: "API key-mu belum punya akses ke model tersebut. Ganti GEMINI_IMAGE_MODEL ke gemini-2.5-flash-image.",
+                fix: "API key-mu belum punya akses ke model tersebut, atau model lama sudah ditutup. Set GEMINI_IMAGE_MODEL=gemini-3.1-flash-image lalu redeploy.",
               },
               {
                 problem: "Cerita kepotong",

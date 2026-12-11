@@ -44,8 +44,8 @@ Isi `.env.local`:
 
 ```env
 GEMINI_API_KEY=AIza...key-kamu
-GEMINI_TEXT_MODEL=gemini-2.5-flash
-GEMINI_IMAGE_MODEL=gemini-2.5-flash-image
+GEMINI_TEXT_MODEL=gemini-3.5-flash-lite
+GEMINI_IMAGE_MODEL=gemini-3.1-flash-image
 ```
 
 Jalankan:
@@ -68,8 +68,8 @@ Kalau `hasApiKey: true`, siap dipakai.
 
 | Kebutuhan | Model default | Catatan |
 | --- | --- | --- |
-| Cerita | `gemini-2.5-flash` | Cepat & murah. Bisa diganti `gemini-2.5-pro`. |
-| Gambar | `gemini-2.5-flash-image` | alias Nano Banana. |
+| Cerita | `gemini-3.5-flash-lite` | Cepat & murah. Bisa diganti model 3.5 yang lebih besar. |
+| Gambar | `gemini-3.1-flash-image` | alias Nano Banana 2. |
 
 Kalau akunmu punya akses model baru, cukup ganti environment variable tanpa
 mengubah kode.
@@ -85,8 +85,8 @@ mengubah kode.
 3. Framework akan terdeteksi **Next.js**. Biarkan build command default.
 4. Buka **Environment Variables**, tambahkan:
    - `GEMINI_API_KEY` = key kamu (wajib)
-   - `GEMINI_TEXT_MODEL` = `gemini-2.5-flash` (opsional)
-   - `GEMINI_IMAGE_MODEL` = `gemini-2.5-flash-image` (opsional)
+   - `GEMINI_TEXT_MODEL` = `gemini-3.5-flash-lite` (opsional)
+   - `GEMINI_IMAGE_MODEL` = `gemini-3.1-flash-image` (opsional)
    - `NEXT_PUBLIC_SITE_URL` = `https://domainmu.vercel.app` (opsional, untuk OG)
 5. Klik **Deploy**.
 
@@ -207,7 +207,8 @@ default karena menghilangkan server route yang sekarang dipakai.
 | --- | --- | --- |
 | `GEMINI_API_KEY belum diset` | Env var tidak terbaca | Isi `.env.local`, restart `npm run dev`; di Vercel redeploy setelah menambah env |
 | `429` / quota | Kuota habis / terlalu banyak request | Tunggu 1–2 menit, kurangi gambar, cek billing Google AI Studio |
-| `Model gambar ... tidak tersedia` | Key belum punya akses | Set `GEMINI_IMAGE_MODEL=gemini-2.5-flash-image` |
+| `404` “models/gemini-2.5-flash is no longer available” | Gemini 2.5 ditutup untuk pengguna baru | Set `GEMINI_TEXT_MODEL=gemini-3.5-flash-lite` (atau hapus env lama), lalu redeploy. Build terbaru sudah otomatis fallback ke model ini. |
+| `Model gambar ... tidak tersedia` | Key belum punya akses / model lama ditutup | Set `GEMINI_IMAGE_MODEL=gemini-3.1-flash-image` |
 | Cerita kepotong | Batas output token | Pilih panjang Pendek/Sedang |
 | Gambar tidak muncul | Filter safety / prompt aneh | Generate ulang, ubah prompt/rating |
 | `Cerita tidak ditemukan` | Data lokal beda browser/perangkat | Buka di browser yang sama; ekspor JSON/HTML sebagai backup |

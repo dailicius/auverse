@@ -15,7 +15,7 @@
 const serverUrl =
   process.env.CAPACITOR_SERVER_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://auversejir.vercel.app";
+  "https://auverseloh.vercel.app";
 
 const config = {
   appId: "app.auverse.studio",

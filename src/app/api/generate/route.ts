@@ -1,5 +1,10 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
+import {
+  DEFAULT_TEXT_MODEL,
+  configuredTextModel,
+  isModelUnavailable,
+} from "@/lib/models";
 import { normalizeStory } from "@/lib/normalize";
 import { buildPrompt } from "@/lib/prompt";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
@@ -93,6 +98,17 @@ function friendlyError(error: unknown): { message: string; status: number } {
       status: 400,
     };
   }
+  if (
+    lower.includes("no longer available") ||
+    lower.includes("not found") ||
+    lower.includes("404")
+  ) {
+    return {
+      message:
+        `Model teks Gemini sudah tidak tersedia untuk API key ini. Set GEMINI_TEXT_MODEL=${DEFAULT_TEXT_MODEL} di Vercel, lalu redeploy.`,
+      status: 400,
+    };
+  }
   if (lower.includes("max_tokens") || lower.includes("token")) {
     return {
       message:
@@ -139,21 +155,37 @@ export async function POST(request: Request) {
 
   try {
     const ai = new GoogleGenAI({ apiKey });
-    const model = process.env.GEMINI_TEXT_MODEL || "gemini-2.5-flash";
+    let model = configuredTextModel();
 
-    const response = await ai.models.generateContent({
-      model,
-      contents: buildPrompt(input),
-      config: {
-        systemInstruction:
-          "Kamu adalah AUverse, penulis cerita AU senior yang piawai menulis dialog chat, cuitan Twitter, dan narasi emosional. Kamu selalu mengikuti schema JSON dan tidak pernah menambahkan markdown.",
-        responseMimeType: "application/json",
-        responseSchema: storySchema,
-        temperature: 1.05,
-        topP: 0.95,
-        maxOutputTokens: 20000,
-      },
-    });
+    const requestStory = () =>
+      ai.models.generateContent({
+        model,
+        contents: buildPrompt(input),
+        config: {
+          systemInstruction:
+            "Kamu adalah AUverse, penulis cerita AU senior yang piawai menulis dialog chat, cuitan Twitter, dan narasi emosional. Kamu selalu mengikuti schema JSON dan tidak pernah menambahkan markdown.",
+          responseMimeType: "application/json",
+          responseSchema: storySchema,
+          temperature: 1.05,
+          topP: 0.95,
+          maxOutputTokens: 20000,
+        },
+      });
+
+    let response;
+    try {
+      response = await requestStory();
+    } catch (error) {
+      if (isModelUnavailable(error) && model !== DEFAULT_TEXT_MODEL) {
+        console.warn(
+          `[generate] model "${model}" tidak tersedia, fallback ke "${DEFAULT_TEXT_MODEL}"`,
+        );
+        model = DEFAULT_TEXT_MODEL;
+        response = await requestStory();
+      } else {
+        throw error;
+      }
+    }
 
     const finishReason = response.candidates?.[0]?.finishReason;
     if (finishReason === "MAX_TOKENS") {
