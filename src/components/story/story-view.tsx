@@ -21,6 +21,7 @@ import {
   downloadDataUrl,
   formatDate,
   makeThumbnail,
+  parseApiJson,
   slugFilename,
 } from "@/lib/utils";
 import { Avatar } from "./avatar";
@@ -157,10 +158,10 @@ export function StoryView({ initialStory }: { initialStory: Story }) {
           aspectRatio: task.aspectRatio,
         }),
       });
-      const payload = (await response.json()) as {
+      const payload = await parseApiJson<{
         dataUrl?: string;
         error?: string;
-      };
+      }>(response);
       if (!response.ok || !payload.dataUrl) {
         throw new Error(payload.error || "Gagal membuat gambar.");
       }

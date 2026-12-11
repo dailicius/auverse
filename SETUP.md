@@ -211,6 +211,8 @@ default karena menghilangkan server route yang sekarang dipakai.
 | Cerita kepotong | Batas output token | Pilih panjang Pendek/Sedang |
 | Gambar tidak muncul | Filter safety / prompt aneh | Generate ulang, ubah prompt/rating |
 | `Cerita tidak ditemukan` | Data lokal beda browser/perangkat | Buka di browser yang sama; ekspor JSON/HTML sebagai backup |
+| Semua route 404 + `DEPLOYMENT_NOT_FOUND` | Domain/project Vercel tidak punya deployment aktif (dihapus, gagal build, atau URL lama) | Buka Vercel → **Deployments**, pastikan deployment terbaru **Ready**, lalu pakai domain production yang tertera. Redeploy repo `dailicius/auverse` bila perlu. |
+| `Unexpected token 'T', "The deploy"... is not valid JSON` | API membalas teks 404 “The deployment could not be found”, bukan JSON | Sama seperti di atas: URL deployment salah atau sudah dihapus. Deploy ulang, lalu cek `/api/health` harus mengembalikan JSON. |
 | Build Vercel timeout | Cerita terlalu panjang | Pilih Pendek, atau naikkan limit paket Vercel |
 | PWA tidak muncul “Install” | Belum HTTPS / service worker gagal | Pastikan deploy HTTPS dan buka lewat domain, bukan IP lokal |
 

@@ -26,7 +26,7 @@ import {
   LENGTH_LABELS,
   type StoryInput,
 } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, parseApiJson } from "@/lib/utils";
 
 const RATINGS = ["Semua umur", "13+", "17+"] as const;
 
@@ -214,9 +214,9 @@ export function CreateForm() {
         body: JSON.stringify(form),
       });
 
-      const payload = (await response.json()) as Partial<Story> & {
-        error?: string;
-      };
+      const payload = await parseApiJson<Partial<Story> & { error?: string }>(
+        response,
+      );
       if (!response.ok) {
         throw new Error(payload.error || "Gagal membuat cerita.");
       }

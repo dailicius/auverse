@@ -68,7 +68,7 @@ Panduan lengkap (Vercel, APK, troubleshooting): **[SETUP.md](./SETUP.md)**.
 | `GEMINI_API_KEY` | ✅ | — | API key Gemini |
 | `GEMINI_TEXT_MODEL` | — | `gemini-2.5-flash` | Model untuk cerita |
 | `GEMINI_IMAGE_MODEL` | — | `gemini-2.5-flash-image` | Model untuk gambar |
-| `NEXT_PUBLIC_SITE_URL` | — | `https://auverse.vercel.app` | Untuk metadata/OG |
+| `NEXT_PUBLIC_SITE_URL` | — | otomatis di Vercel | Untuk metadata/OG |
 | `NEXT_PUBLIC_GITHUB_URL` | — | repo ini | Link GitHub di UI |
 
 ## Script

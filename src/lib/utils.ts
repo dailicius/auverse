@@ -2,6 +2,48 @@ export function cn(...values: Array<string | false | null | undefined>): string 
   return values.filter(Boolean).join(" ");
 }
 
+/**
+ * Baca JSON dari route API dengan pesan error yang jelas.
+ *
+ * Kalau deployment Vercel sudah dihapus / URL salah, server membalas teks
+ * "The deployment could not be found..." sehingga `response.json()` melempar
+ * "Unexpected token 'T'". Helper ini mengubahnya jadi pesan yang bisa
+ * ditindaklanjuti.
+ */
+export async function parseApiJson<T>(response: Response): Promise<T> {
+  const raw = await response.text();
+
+  const fallbackMessage = () => {
+    if (response.status === 404) {
+      return "API tidak ditemukan (404). Deployment Vercel mungkin sudah dihapus, belum selesai, atau URL-nya salah. Buka dashboard Vercel → Deployments, pastikan statusnya Ready, lalu pakai domain production yang baru.";
+    }
+    if (response.status === 401 || response.status === 403) {
+      return "Akses ke API ditolak. Periksa konfigurasi deployment dan environment variable.";
+    }
+    if (response.status >= 500) {
+      return "Server sedang bermasalah. Coba lagi beberapa saat lagi.";
+    }
+    return `Server mengembalikan respons tidak valid (${response.status}). Coba lagi.`;
+  };
+
+  if (!raw.trim()) {
+    if (response.ok) return {} as T;
+    throw new Error(fallbackMessage());
+  }
+
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    const preview = raw
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 160);
+    const base = fallbackMessage();
+    throw new Error(preview ? `${base} Detail server: ${preview}` : base);
+  }
+}
+
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "?";

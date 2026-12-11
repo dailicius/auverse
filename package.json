@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Buat cerita AU dengan tampilan chat WhatsApp & timeline Twitter, didukung Gemini AI.",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

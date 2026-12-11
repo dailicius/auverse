@@ -342,6 +342,14 @@ npx cap open android
                 fix: "Data disimpan di IndexedDB per browser & perangkat. Jangan hapus site data. Ekspor JSON/HTML untuk backup.",
               },
               {
+                problem: "Deployment 404 / “The deployment could not be found”",
+                fix: "Domain Vercel belum punya deployment aktif. Buka Vercel → Deployments, pastikan status terbaru Ready, lalu pakai domain production yang baru. Cek /api/health harus membalas JSON.",
+              },
+              {
+                problem: "“Unexpected token 'T', The deploy... is not valid JSON”",
+                fix: "API membalas teks 404, bukan JSON—biasanya karena URL deployment salah atau sudah dihapus. Deploy ulang lalu arahkan aplikasi/APK ke domain production yang aktif.",
+              },
+              {
                 problem: "Gambar ditolak safety",
                 fix: "Prompt terlalu sensitif. Ubah ide, turunkan rating, atau generate ulang.",
               },
