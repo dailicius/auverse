@@ -1,0 +1,52 @@
+{
+  "id": "/",
+  "name": "AUverse — Studio Cerita AU",
+  "short_name": "AUverse",
+  "description": "Buat cerita AU lengkap dengan chat WhatsApp, timeline Twitter, karakter, ending, dan sampul dari Gemini AI.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#06080f",
+  "theme_color": "#06080f",
+  "categories": ["entertainment", "books", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buat AU baru",
+      "short_name": "Buat AU",
+      "description": "Langsung ke form pembuatan cerita",
+      "url": "/#buat",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Karya tersimpan",
+      "short_name": "Karyaku",
+      "description": "Buka rak cerita AU",
+      "url": "/#karya",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
