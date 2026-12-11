@@ -189,9 +189,12 @@ IMPORTANT: absolutely no text, no letters, no captions, no watermark, no logo, n
     const lower = message.toLowerCase();
 
     if (lower.includes("429") || lower.includes("quota")) {
-      return bad(
-        "Kuota gambar Gemini habis atau terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
-        429,
+      return NextResponse.json(
+        {
+          error:
+            "Kuota gambar Gemini habis atau sedang dibatasi. Tunggu 1–2 menit lalu coba lagi. Kalau tetap muncul, cek kuota/billing di https://aistudio.google.com/usage — cerita tetap bisa dibaca tanpa gambar.",
+        },
+        { status: 429, headers: { "Retry-After": "60" } },
       );
     }
     if (lower.includes("404") || lower.includes("not found")) {

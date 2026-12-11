@@ -204,6 +204,10 @@ export function StoryView({ initialStory }: { initialStory: Story }) {
           queueRef.current = [];
           break;
         }
+        // Jeda kecil supaya tidak menabrak rate limit gambar Gemini.
+        if (!stopRef.current && queueRef.current.length > 0) {
+          await new Promise((resolve) => window.setTimeout(resolve, 1500));
+        }
       }
     } finally {
       runningRef.current = false;
@@ -556,6 +560,18 @@ export function StoryView({ initialStory }: { initialStory: Story }) {
                 >
                   Buka galeri
                 </button>
+                {!running && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTab("galeri");
+                      handleGenerateAll();
+                    }}
+                    className="ml-1.5 font-bold underline"
+                  >
+                    Coba lagi
+                  </button>
+                )}
               </div>
             )}
           </div>
