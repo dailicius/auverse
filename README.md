@@ -4,7 +4,13 @@
 cerita lengkap: judul, tagline, sinopsis, karakter, alur 5–11 scene, chat
 WhatsApp, timeline Twitter/X, ending, sampul, dan ilustrasi adegan.
 
+[![CI](https://github.com/dailicius/auverse/actions/workflows/ci.yml/badge.svg)](https://github.com/dailicius/auverse/actions/workflows/ci.yml)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdailicius%2Fauverse&env=GEMINI_API_KEY&envDescription=API%20key%20Gemini%20dari%20Google%20AI%20Studio&envLink=https%3A%2F%2Faistudio.google.com%2Fapikey)
+
 ![AUverse](public/og.png)
+
+> **Coba tanpa API key:** jalankan `npm run dev`, lalu buka
+> <http://localhost:3000/contoh> untuk melihat contoh AU lengkap.
 
 ## Kenapa AUverse?
 

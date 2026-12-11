@@ -7,7 +7,7 @@ Vercel, membuat PWA, membungkus jadi APK, sampai troubleshooting.
 
 ## 0. Prasyarat
 
-- **Node.js 20.9+** (disarankan Node 22)
+- **Node.js 22+** (disarankan Node 22 LTS; Capacitor 8 butuh Node 22)
 - npm 10+
 - Akun Google untuk Gemini API key
 - Untuk APK: Android Studio + Android SDK
@@ -130,11 +130,22 @@ di IndexedDB. Halaman `/offline` jadi fallback saat tidak ada koneksi.
 APK di sini adalah **WebView wrapper** yang membuka situs Vercel-mu. Cocok
 untuk pemakaian pribadi. Butuh koneksi internet saat dipakai.
 
-### 5.1 Install Capacitor
+### 5.1 Prasyarat Capacitor
+
+Dependency Capacitor sudah ada di `package.json`:
+
+```json
+"@capacitor/core": "^8.6.3",
+"@capacitor/cli": "^8.6.3",
+"@capacitor/android": "^8.6.3"
+```
+
+Capacitor 8 membutuhkan **Node.js 22+**. Kalau memakai Node 20, install
+Capacitor 7 secara manual:
 
 ```bash
-npm i @capacitor/core
-npm i -D @capacitor/cli @capacitor/android
+npm i @capacitor/core@^7
+npm i -D @capacitor/cli@^7 @capacitor/android@^7
 ```
 
 ### 5.2 Atur URL
